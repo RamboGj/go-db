@@ -1,0 +1,47 @@
+services:
+  redis:
+    image: redis:latest
+    ports:
+      - 6379:6379
+    volumes:
+      - redis:/data
+    restart: always
+
+volumes: 
+  redis:
+    driver: local
+
+# PostgreSQL below
+# services:
+#   db:
+#     image: postgres:latest
+#     restart: always
+#     ports:
+#       - 5432:5432
+#     volumes:
+#       - db:/var/lib/postgresql
+#     environment:
+#       POSTGRES_USER: "pg"
+#       POSTGRES_DB: "test"
+#       POSTGRES_PASSWORD: "password"
+
+# volumes:
+#   db:
+#     driver: local
+
+# MYSQL BELOW
+# services:
+#   db:
+#     image: mysql
+#     restart: always
+#     environment:
+#       MYSQL_ROOT_PASSWORD: example
+#       MYSQL_DATABASE: test
+#     ports:
+#       - 3306:3306
+#     volumes:
+#       - db:/var/lib/mysql
+
+# volumes:
+#   db:
+#     driver: local
